@@ -57,6 +57,10 @@ make run-etl      # crawl, then curate
 
 The full routine, the experiments and fixes for common errors are in [docs/runbook.md](docs/runbook.md). `make help` lists every command.
 
+## CI
+
+The workflow in `.github/workflows/ci.yml` runs on pushes to `main` and on every pull request. Its `python` job installs the dependencies with `uv sync`, then runs `ruff check`, `ruff format --check` and `pytest`, with Java 17 set up for the local PySpark tests. Its `terraform` job runs `terraform fmt -check -recursive` and, with `init -backend=false`, `terraform validate` on `infra/`.
+
 ## Cost
 
 A 12-hour capture session, including the ETL, costs about $1. Only the Kinesis streams bill while idle, so they exist only during capture sessions. Everything else bills per use, and a $10 monthly budget sends alerts at 50, 80 and 100%.
@@ -74,3 +78,7 @@ scripts/        helpers behind the make targets (tasks, benchmarks, freshness)
 tests/          pytest, including local PySpark tests
 docs/           architecture, runbook, findings, run summaries, benchmarks
 ```
+
+## Licence
+
+The code is MIT licensed. See [LICENSE](LICENSE).
